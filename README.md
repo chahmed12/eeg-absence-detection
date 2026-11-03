@@ -413,7 +413,11 @@ Projet réalisé dans le cadre du module **Data Mining** à l'**École Nationale
 **Cheikh Ahmed** · Élève ingénieur en informatique, ENIT
 [![GitHub](https://img.shields.io/badge/GitHub-chahmed12-181717?style=flat-square&logo=github)](https://github.com/chahmed12)
 
+ET 
 
+**Yessine Adil** · Élève ingénieur en informatique, ENIT
+
+[![GitHub](https://img.shields.io/badge/GitHub-YessineADIL-181717?style=flat-square&logo=github)](https://github.com/YessineADIL)
 ---
 
 <div align="center">
