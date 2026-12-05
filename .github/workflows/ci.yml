@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
-    name: Tests & Coverage (${{ matrix.os }})
+  lint-and-test:
+    name: Lint, Tests & Coverage (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -31,10 +31,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install ruff
+
+      - name: Lint with Ruff
+        run: |
+          ruff check src tests app run_pipeline.py
 
       - name: Syntax and bytecode compilation check
         run: |
-          python -m compileall src tests scripts
+          python -m compileall src tests scripts app
 
       - name: Run pytest with coverage
         env:
