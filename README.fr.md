@@ -115,7 +115,7 @@ streamlit run app/streamlit_app.py
 ### Déploiement sur Streamlit Community Cloud
 1. Connecter le dépôt `chahmed12/eeg-absence-detection` sur [share.streamlit.io](https://share.streamlit.io/).
 2. Définir le fichier principal sur `app/streamlit_app.py` (Python `3.11`).
-3. Utiliser `requirements-demo.txt` (léger, sans données privées ni secrets requis).
+3. Streamlit Cloud lit `requirements.txt` à la racine de la branche déployée : pour un déploiement léger et rapide, utiliser une branche `deploy` où `requirements-demo.txt` remplace `requirements.txt` (aucune donnée privée ni secret requis).
 
 <p align="center">
   <img src="assets/streamlit-overview.png" width="48%" alt="Streamlit : vue d'ensemble"/>

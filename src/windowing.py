@@ -41,7 +41,7 @@ def window_starts(n_samples: int, win_len: int, step: int) -> np.ndarray:
 
 def iter_windows(
     sig: np.ndarray, win_len: int, step: int
-) -> "iter":
+) -> iter:
     """Itère sur (start, window) sans matérialiser toutes les fenêtres en mémoire."""
     for start in window_starts(sig.shape[0], win_len, step):
         yield int(start), sig[start:start + win_len]

@@ -6,12 +6,10 @@ Les tests sont séparés en deux catégories :
 """
 from __future__ import annotations
 
-from pathlib import Path
 import pandas as pd
 import pytest
 
 from src import config, io
-
 
 # Condition pour ignorer gracieusement les tests d'intégration en CI (données médicales non suivies par Git)
 HAS_REAL_DATA = config.ANNOTATIONS_FILE.exists()

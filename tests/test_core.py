@@ -6,14 +6,16 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from src import config
+from src.evaluation import match_events
 from src.io import patient_id_from_stem
 from src.labeling import class_balance, sample_labels
-from src.windowing import (
-    count_windows, window_labels_from_samples, window_params, window_starts,
-)
 from src.postprocess import binary_to_intervals, merge_gaps, smooth_scores
-from src.evaluation import match_events
+from src.windowing import (
+    count_windows,
+    window_labels_from_samples,
+    window_params,
+    window_starts,
+)
 
 
 # --- Fenêtrage -------------------------------------------------------------

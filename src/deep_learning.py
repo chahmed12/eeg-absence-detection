@@ -11,9 +11,9 @@ Ce module implémente la démarche expérimentale progressive :
 from __future__ import annotations
 
 import copy
-import math
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, NamedTuple
+from typing import NamedTuple
 
 import numpy as np
 import pandas as pd

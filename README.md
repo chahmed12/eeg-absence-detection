@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/eeg-banner.svg" alt="Automated Epileptic Absence Seizure Detection from Multi-Channel EEG" width="100%"/>
+<img src="assets/eeg-banner-en.svg" alt="Automated Epileptic Absence Seizure Detection from Multi-Channel EEG" width="100%"/>
 
 <br/>
 
@@ -67,7 +67,7 @@ It bridges the gap between **window-level classification** and **clinical event 
 ## Architecture
 
 <p align="center">
-  <img src="report/figures/07_architecture_globale.svg" alt="Global P0 pipeline architecture: causal filtering, nested GroupKFold, LightGBM & EEGNet, causal post-processing, event evaluation" width="100%"/>
+  <img src="report/figures/07_architecture_globale_en.svg" alt="Global P0 pipeline architecture: causal filtering, nested GroupKFold, LightGBM & EEGNet, causal post-processing, event evaluation" width="100%"/>
 </p>
 
 1. **Custom MCOS Parser & Caching** ([`src/io.py`](src/io.py)): extracts channel blocks from MATLAB `timetable` objects and caches preprocessed `float32` signals with automatic cache versioning (`v3_causal`).
@@ -79,7 +79,7 @@ It bridges the gap between **window-level classification** and **clinical event 
 5. **Causal Event Post-Processing** ([`src/postprocess.py`](src/postprocess.py), [`src/evaluation.py`](src/evaluation.py)): sliding causal median smoothing, thresholding at $\tau^*$, minimum duration filtering, and ±2 s tolerance event matching.
 
 <p align="center">
-  <img src="report/figures/07_architecture_dl_eegnet.svg" alt="EEGNet architecture (EXP-04): 8x512 input, temporal conv, depthwise spatial conv, separable pointwise conv" width="100%"/>
+  <img src="report/figures/07_architecture_dl_eegnet_en.svg" alt="EEGNet architecture (EXP-04): 8x512 input, temporal conv, depthwise spatial conv, separable pointwise conv" width="100%"/>
 </p>
 
 ---
@@ -115,7 +115,7 @@ streamlit run app/streamlit_app.py
 ### Deploy on Streamlit Community Cloud
 1. Connect `chahmed12/eeg-absence-detection` on [share.streamlit.io](https://share.streamlit.io/).
 2. Set **Main file path** to `app/streamlit_app.py` and **Python version** to `3.11`.
-3. Point Streamlit Cloud to `requirements-demo.txt` (or rename/copy it if you deploy a demo-only branch) — no secrets or private files required.
+3. Streamlit Cloud always installs `requirements.txt` from the selected branch: for a fast, lightweight demo deploy, use a `deploy` branch where `requirements-demo.txt` replaces `requirements.txt` (no secrets or private data required).
 
 <p align="center">
   <img src="assets/streamlit-overview.png" width="48%" alt="Streamlit overview"/>

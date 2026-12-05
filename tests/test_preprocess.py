@@ -6,12 +6,10 @@ notch à 50 Hz et le point d'entrée preprocess_signal().
 from __future__ import annotations
 
 import numpy as np
-import pytest
 from scipy import signal as sp_signal
 
-from src.preprocess import bandpass_notch, preprocess_signal
 from src import config
-
+from src.preprocess import bandpass_notch, preprocess_signal
 
 # ---------------------------------------------------------------------------
 # Fixtures

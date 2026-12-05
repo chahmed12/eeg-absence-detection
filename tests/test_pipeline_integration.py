@@ -14,16 +14,14 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-import pytest
 
-from src import config
-from src.preprocess import preprocess_signal
-from src.windowing import window_params, window_starts, window_labels_from_samples
-from src.labeling import sample_labels
+from src.evaluation import event_metrics, match_events, select_threshold
 from src.features import extract_features
-from src.models import clean_feature_matrix, get_models, fit_evaluate, random_stratified_split
+from src.labeling import sample_labels
+from src.models import clean_feature_matrix, fit_evaluate, get_models
 from src.postprocess import postprocess
-from src.evaluation import match_events, event_metrics, select_threshold
+from src.preprocess import preprocess_signal
+from src.windowing import window_labels_from_samples, window_params
 
 
 def test_full_pipeline_end_to_end():

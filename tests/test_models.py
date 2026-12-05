@@ -7,10 +7,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 import pytest
-from sklearn.tree import DecisionTreeClassifier
 
 from src.models import (
-    Fold,
+    add_mi_selection,
     annotated_patients,
     clean_feature_matrix,
     compute_metrics,
@@ -23,7 +22,6 @@ from src.models import (
     random_stratified_split,
     run_protocol,
     summarise,
-    add_mi_selection,
 )
 
 

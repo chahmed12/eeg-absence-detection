@@ -24,9 +24,9 @@ import pywt
 from scipy import stats
 
 from . import config
-from .windowing import window_params, window_starts, window_labels_from_samples
 from .io import list_mat_files, load_patient_signal, patient_id_from_stem
 from .labeling import patient_seizures, sample_labels
+from .windowing import window_labels_from_samples, window_params, window_starts
 
 EEG = "EEG"
 
@@ -323,6 +323,7 @@ def build_feature_dataset(
         DataFrame avec ``patient, label, t_start`` et toutes les features.
     """
     from pathlib import Path
+
     from .io import load_annotations
 
     cache_path = Path(cache_path)

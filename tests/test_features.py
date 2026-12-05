@@ -15,16 +15,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from src import config
 from src.features import (
-    extract_features,
-    CHANNEL_FEATS,
     GLOBAL_FEATS,
     TIME_FEATS,
-    SPEC_FEATS,
-    HJORTH_FEATS,
+    extract_features,
 )
-from src import config
-
 
 # ---------------------------------------------------------------------------
 # Helpers / Fixtures

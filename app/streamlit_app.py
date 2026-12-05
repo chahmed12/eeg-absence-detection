@@ -26,7 +26,8 @@ from sklearn.metrics import f1_score, precision_score, recall_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src import config, postprocess as pp, viz
+from src import config, viz
+from src import postprocess as pp
 from src.demo import (
     DemoBundle,
     build_demo_bundle,
@@ -1053,7 +1054,7 @@ with tabs[8]:
             ("EEGCz__std", "Écart-type (EEGCz)"),
         ]
         cc = st.columns(4)
-        for col, (name, label) in zip(cc, cartes):
+        for col, (name, label) in zip(cc, cartes, strict=True):
             with col:
                 if name in var_pct.index:
                     st.metric(label, f"×{ratios[name]:.2f}", delta=f"{var_pct[name]:+.1f} %")

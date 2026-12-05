@@ -66,7 +66,7 @@ def merge_gaps(times: np.ndarray, binary: np.ndarray, min_gap_s: float) -> np.nd
     idx = np.where(binary == 1)[0]
     if len(idx) < 2:
         return binary
-    for a, b in zip(idx[:-1], idx[1:]):
+    for a, b in zip(idx[:-1], idx[1:], strict=True):
         if 0 < (b - a - 1) <= max_gap:
             binary[a:b + 1] = 1
     return binary
