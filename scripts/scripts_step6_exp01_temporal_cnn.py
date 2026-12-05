@@ -40,7 +40,7 @@ from src.models import group_kfold_splits
 from src.postprocess import postprocess
 
 
-def run_exp01(epochs: int = 15, batch_size: int = 64, lr: float = 1e-3, seed: int = 42) -> dict:
+def run_exp01(epochs: int = 10, batch_size: int = 64, lr: float = 1e-3, seed: int = 42) -> dict:
     torch.manual_seed(seed)
     np.random.seed(seed)
     device = torch.device("cpu")

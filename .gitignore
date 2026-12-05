@@ -39,10 +39,23 @@ submission_cache/
 .DS_Store
 Thumbs.db
 
-# Reports / heavy docs
+# Reports / LaTeX / PDFs / non-essential explanatory docs
+*.tex
+*.aux
+*.lof
+*.lot
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+report/*.pdf
+report/logos/
+report/RAPPORT_*
+report/*EXPLICATION*.md
 report/RAPPORT_COMPLET.md
 report/RAPPORT_TECHNIQUE.md
-report/RAPPORT_FINAL.pdf
+report/_final_text.txt
+report/_rapport_text*.txt
 report/build_report_pdf.py
 report/build_revision_xlsx.py
 report/_report_build.html
