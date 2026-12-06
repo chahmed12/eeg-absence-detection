@@ -862,13 +862,19 @@ with tabs[5]:
         df_int = pd.DataFrame(
             [{"#": i + 1, "Début (s)": round(s, 1), "Fin (s)": round(e, 1), "Durée (s)": round(e - s, 1)} for i, (s, e) in enumerate(intervals)]
         )
-        st.dataframe(df_int, width="stretch") if not df_int.empty else st.info("Aucun intervalle détecté.")
+        if not df_int.empty:
+            st.dataframe(df_int, width="stretch")
+        else:
+            st.info("Aucun intervalle détecté.")
     with col_i2:
         st.subheader("Annotations réelles")
         df_ref = pd.DataFrame(
             [{"#": i + 1, "Début (s)": round(s, 1), "Fin (s)": round(e, 1), "Durée (s)": round(e - s, 1)} for i, (s, e) in enumerate(true_ev)]
         )
-        st.dataframe(df_ref, width="stretch") if not df_ref.empty else st.info("Enregistrement sans crise.")
+        if not df_ref.empty:
+            st.dataframe(df_ref, width="stretch")
+        else:
+            st.info("Enregistrement sans crise.")
 
     st.divider()
     st.subheader("🧪 Simulateur Live : exécuter le pipeline complet sur un signal à la volée")
@@ -1011,13 +1017,22 @@ with tabs[7]:
         d1, d2, d3 = st.columns(3)
         with d1:
             st.markdown("**Crises manquées (FN)**")
-            st.dataframe(ana["fn"].round(1), width="stretch") if len(ana["fn"]) else st.success("Aucune crise manquée.")
+            if len(ana["fn"]):
+                st.dataframe(ana["fn"].round(1), width="stretch")
+            else:
+                st.success("Aucune crise manquée.")
         with d2:
             st.markdown("**Fausses alarmes (FP)**")
-            st.dataframe(ana["fp"].round(1), width="stretch") if len(ana["fp"]) else st.success("Aucune fausse alarme.")
+            if len(ana["fp"]):
+                st.dataframe(ana["fp"].round(1), width="stretch")
+            else:
+                st.success("Aucune fausse alarme.")
         with d3:
             st.markdown("**Crises détectées (TP)**")
-            st.dataframe(ana["paires"].round(2), width="stretch") if len(ana["paires"]) else st.info("Aucune détection appariée.")
+            if len(ana["paires"]):
+                st.dataframe(ana["paires"].round(2), width="stretch")
+            else:
+                st.info("Aucune détection appariée.")
 
 
 # ---------------------------------------------------------------------------

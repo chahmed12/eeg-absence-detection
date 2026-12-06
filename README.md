@@ -14,7 +14,7 @@
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4%2B-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![LightGBM](https://img.shields.io/badge/LightGBM-Gradient%20Boosting-02A676?style=for-the-badge)](https://lightgbm.readthedocs.io/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EEGNet-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](app/streamlit_app.py)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://eeg-absence-detection.streamlit.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 ![Patients](https://img.shields.io/badge/Cohort-19%20Patients%20%7C%2022%20Recordings-38BDF8?style=flat-square)
@@ -101,6 +101,8 @@ It bridges the gap between **window-level classification** and **clinical event 
 ---
 
 ## Streamlit Demo & Deployment
+
+**Live Demo:** [eeg-absence-detection.streamlit.app](https://eeg-absence-detection.streamlit.app/) *(runs autonomously in synthetic demo mode without private clinical data)*
 
 The interactive dashboard ([`app/streamlit_app.py`](app/streamlit_app.py)) covers the full workflow across **9 tabs**: **Cohort Timeline & Inventory**, **Patient Signal & Spectrogram Explorer**, **Multi-Patient & Event-Locked Comparison**, **Dataset Imbalance & Pearson Correlations**, **Models & Benchmarks (Classical ML, P0 EEGNet, CPU Latency, Window Sensitivity)**, **Real-Time Detection Replay & Live Pipeline Simulator**, **Explainability (Features & Scalp Topomap)**, **Window/Event Error Analysis**, and **Before vs. During Seizure Spectral Comparison**.
 

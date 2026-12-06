@@ -14,7 +14,7 @@
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4%2B-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![LightGBM](https://img.shields.io/badge/LightGBM-Gradient%20Boosting-02A676?style=for-the-badge)](https://lightgbm.readthedocs.io/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EEGNet-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](app/streamlit_app.py)
+[![Streamlit](https://img.shields.io/badge/Streamlit-D%C3%A9mo%20en%20ligne-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://eeg-absence-detection.streamlit.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 ![ENIT](https://img.shields.io/badge/ENIT-Data%20Mining-8B5CF6?style=flat-square)
@@ -102,6 +102,8 @@ Il passe d'une classification **par fenêtre** à une **détection par événeme
 ---
 
 ## Démonstration Streamlit & Déploiement
+
+**Démo en ligne :** [eeg-absence-detection.streamlit.app](https://eeg-absence-detection.streamlit.app/) *(fonctionne en mode démo synthétique autonome sans données cliniques privées)*
 
 L'application [`app/streamlit_app.py`](app/streamlit_app.py) couvre l'ensemble du projet sur **9 onglets complets** : **Cohorte & Frise**, **Explorateur Signal & Spectrogramme**, **Comparaison inter-patients & Moyenne événementielle**, **Dataset & Corrélations**, **Modèles & Benchmarks (Classique, P0 EEGNet, CPU, Sensibilité fenêtre)**, **Démo détection & Simulateur Live**, **Explicabilité (Features & Topomap)**, **Analyse des erreurs** et **Avant / pendant la crise**.
 
