@@ -114,10 +114,9 @@ pip install -r requirements-demo.txt
 streamlit run app/streamlit_app.py
 ```
 
-### Deploy on Streamlit Community Cloud
-1. Connect `chahmed12/eeg-absence-detection` on [share.streamlit.io](https://share.streamlit.io/).
-2. Set **Main file path** to `app/streamlit_app.py` and **Python version** to `3.11`.
-3. Streamlit Cloud always installs `requirements.txt` from the selected branch: for a fast, lightweight demo deploy, use a `deploy` branch where `requirements-demo.txt` replaces `requirements.txt` (no secrets or private data required).
+### Live Application (Streamlit Community Cloud)
+Open the deployed interactive app directly in your browser (no installation or clinical data required):  
+👉 **[https://eeg-absence-detection.streamlit.app/](https://eeg-absence-detection.streamlit.app/)**
 
 <p align="center">
   <img src="assets/streamlit-overview.png" width="48%" alt="Streamlit overview"/>
