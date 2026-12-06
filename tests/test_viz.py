@@ -81,3 +81,22 @@ def test_cohort_and_evaluation_plots(long_signal):
     for fig in figs:
         assert isinstance(fig, plt.Figure)
         plt.close(fig)
+
+
+def test_topomap_fallback_without_mne(monkeypatch):
+    import sys
+
+    monkeypatch.setitem(sys.modules, "mne", None)
+    ch_imp = {
+        "EEGFp1": 0.9,
+        "EEGFp2": 0.85,
+        "EEGC3": 0.6,
+        "EEGC4": 0.55,
+        "EEGT3": 0.4,
+        "EEGT4": 0.35,
+        "EEGO1": 0.2,
+        "EEGO2": 0.15,
+    }
+    fig = viz.plot_channel_topomap(ch_imp)
+    assert isinstance(fig, plt.Figure)
+    plt.close(fig)

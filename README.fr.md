@@ -105,7 +105,7 @@ Il passe d'une classification **par fenêtre** à une **détection par événeme
 
 L'application [`app/streamlit_app.py`](app/streamlit_app.py) couvre l'ensemble du projet sur **9 onglets complets** : **Cohorte & Frise**, **Explorateur Signal & Spectrogramme**, **Comparaison inter-patients & Moyenne événementielle**, **Dataset & Corrélations**, **Modèles & Benchmarks (Classique, P0 EEGNet, CPU, Sensibilité fenêtre)**, **Démo détection & Simulateur Live**, **Explicabilité (Features & Topomap)**, **Analyse des erreurs** et **Avant / pendant la crise**.
 
-- **Mode Démo Autonome** : en l'absence des fichiers cliniques privés, l'application génère automatiquement une cohorte synthétique (3 patients à 256 Hz avec crises ~3 Hz simulées) via [`src/demo.py`](src/demo.py).
+- **Mode Démo Autonome** : en l'absence des fichiers cliniques privés, l'application génère automatiquement une cohorte synthétique (6 patients à 256 Hz avec crises ~3 Hz simulées) via [`src/demo.py`](src/demo.py).
 
 ```powershell
 pip install -r requirements-demo.txt

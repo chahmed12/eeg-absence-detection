@@ -19,7 +19,8 @@ def test_build_demo_bundle():
     bundle = build_demo_bundle()
 
     assert set(bundle.signals.keys()) == set(DEMO_SPECS.keys())
-    assert len(bundle.seizures) == 3
+    expected_seizures = sum(len(spec["seizures"]) for spec in DEMO_SPECS.values())
+    assert len(bundle.seizures) == expected_seizures
     assert not bundle.features.empty
     assert len(bundle.predictions_lgbm) == len(bundle.features)
     assert len(bundle.predictions_eegnet) == len(bundle.features)

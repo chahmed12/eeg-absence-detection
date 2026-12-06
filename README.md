@@ -104,7 +104,7 @@ It bridges the gap between **window-level classification** and **clinical event 
 
 The interactive dashboard ([`app/streamlit_app.py`](app/streamlit_app.py)) covers the full workflow across **9 tabs**: **Cohort Timeline & Inventory**, **Patient Signal & Spectrogram Explorer**, **Multi-Patient & Event-Locked Comparison**, **Dataset Imbalance & Pearson Correlations**, **Models & Benchmarks (Classical ML, P0 EEGNet, CPU Latency, Window Sensitivity)**, **Real-Time Detection Replay & Live Pipeline Simulator**, **Explainability (Features & Scalp Topomap)**, **Window/Event Error Analysis**, and **Before vs. During Seizure Spectral Comparison**.
 
-- **Autonomous Demo Mode**: if raw clinical files are not found locally, the app automatically generates a deterministic 3-patient synthetic 256 Hz EEG cohort with simulated ~3 Hz absence seizures, filtered and scored live.
+- **Autonomous Demo Mode**: if raw clinical files are not found locally, the app automatically generates a deterministic 6-patient synthetic 256 Hz EEG cohort with simulated ~3 Hz absence seizures, filtered and scored live.
 
 ```bash
 # Run locally with lightweight demo dependencies

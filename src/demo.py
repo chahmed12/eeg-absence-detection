@@ -23,19 +23,34 @@ from .windowing import window_labels_from_samples, window_params
 
 DEMO_SPECS: dict[str, dict] = {
     "DEMO-01": {
-        "duration_s": 90.0,
-        "seizures": [(18.0, 30.0), (58.0, 69.0)],
+        "duration_s": 110.0,
+        "seizures": [(18.0, 30.0), (68.0, 79.0)],
         "seed": 101,
     },
     "DEMO-02": {
-        "duration_s": 90.0,
-        "seizures": [(34.0, 47.0)],
+        "duration_s": 100.0,
+        "seizures": [(24.0, 28.5), (56.0, 69.0)],
         "seed": 202,
     },
     "DEMO-03": {
+        "duration_s": 120.0,
+        "seizures": [(42.0, 58.0)],
+        "seed": 303,
+    },
+    "DEMO-04": {
+        "duration_s": 95.0,
+        "seizures": [(15.0, 19.0), (60.0, 65.0)],
+        "seed": 404,
+    },
+    "DEMO-05": {
+        "duration_s": 90.0,
+        "seizures": [(34.0, 46.0)],
+        "seed": 505,
+    },
+    "DEMO-06": {
         "duration_s": 90.0,
         "seizures": [],
-        "seed": 303,
+        "seed": 606,
     },
 }
 

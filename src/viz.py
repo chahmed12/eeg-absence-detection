@@ -655,6 +655,67 @@ _ELECTRODE_MAP = {
     "EEGP4": "P4", "EEGT6": "T6", "EEGO1": "O1", "EEGO2": "O2",
 }
 
+# Coordonnées 2D normalisées (système 10-20) utilisées en secours sans MNE
+_POS_1020: dict[str, tuple[float, float]] = {
+    "Fp1": (-0.31, 0.80), "Fp2": (0.31, 0.80),
+    "F7": (-0.68, 0.50), "F3": (-0.38, 0.44), "Fz": (0.0, 0.45),
+    "F4": (0.38, 0.44), "F8": (0.68, 0.50),
+    "T3": (-0.82, 0.00), "C3": (-0.42, 0.00), "Cz": (0.0, 0.00),
+    "C4": (0.42, 0.00), "T4": (0.82, 0.00),
+    "T5": (-0.68, -0.50), "P3": (-0.38, -0.44), "Pz": (0.0, -0.45),
+    "P4": (0.38, -0.44), "T6": (0.68, -0.50),
+    "O1": (-0.31, -0.80), "O2": (0.31, -0.80),
+}
+
+
+def _plot_topomap_fallback(
+    elec: list[str],
+    vals: np.ndarray,
+    title: str,
+    cmap: str,
+) -> plt.Figure:
+    """Carte topographique 2D pure Matplotlib/SciPy lorsque MNE est absent."""
+    from matplotlib.patches import Arc, Circle, Polygon
+    from scipy.interpolate import RBFInterpolator
+
+    pts = np.array([_POS_1020[e] for e in elec], dtype=float)
+    grid_lin = np.linspace(-1.02, 1.02, 140)
+    gx, gy = np.meshgrid(grid_lin, grid_lin)
+    grid_pts = np.column_stack([gx.ravel(), gy.ravel()])
+
+    rbf = RBFInterpolator(pts, vals, kernel="thin_plate_spline", smoothing=0.02)
+    zi = np.clip(rbf(grid_pts).reshape(gx.shape), 0.0, 1.0)
+    mask_outside = (gx ** 2 + gy ** 2) > 1.0
+    zi = np.ma.masked_where(mask_outside, zi)
+
+    fig, ax = plt.subplots(figsize=(_fw(6), _fh(5)))
+    im = ax.contourf(gx, gy, zi, levels=16, cmap=cmap, vmin=0.0, vmax=1.0)
+    ax.contour(gx, gy, zi, levels=4, colors="#334155", linewidths=0.7, alpha=0.6)
+
+    head = Circle((0, 0), 1.0, fill=False, edgecolor="#0f172a", linewidth=2.0, zorder=4)
+    nose = Polygon([(-0.10, 0.995), (0.0, 1.13), (0.10, 0.995)], closed=False,
+                   fill=False, edgecolor="#0f172a", linewidth=2.0, zorder=4)
+    ear_l = Arc((-1.01, 0.0), 0.14, 0.34, angle=0, theta1=90, theta2=270,
+                edgecolor="#0f172a", linewidth=1.8, zorder=4)
+    ear_r = Arc((1.01, 0.0), 0.14, 0.34, angle=0, theta1=-90, theta2=90,
+                edgecolor="#0f172a", linewidth=1.8, zorder=4)
+    for patch in (head, nose, ear_l, ear_r):
+        ax.add_patch(patch)
+
+    ax.scatter(pts[:, 0], pts[:, 1], c="#0f172a", s=26, zorder=5)
+    for (x, y), name in zip(pts, elec, strict=True):
+        ax.text(x, y + 0.06, name, ha="center", va="bottom", fontsize=8.5,
+                fontweight="bold", color="#0f172a", zorder=6)
+
+    ax.set_xlim(-1.2, 1.2)
+    ax.set_ylim(-1.15, 1.22)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title(title)
+    fig.colorbar(im, ax=ax, label="Importance normalisée", shrink=0.82)
+    fig.tight_layout()
+    return fig
+
 
 def plot_channel_topomap(
     channel_importance: dict[str, float],
@@ -664,10 +725,9 @@ def plot_channel_topomap(
     """Carte topographique du scalp (montage 10-20) de l'importance par canal.
 
     Seuls les canaux EEG standard sont représentés ; leur importance est
-    normalisée entre 0 et 1 pour la lisibilité.
+    normalisée entre 0 et 1 pour la lisibilité. Utilise MNE si disponible, sinon
+    un rendu 2D équivalent en Matplotlib/SciPy.
     """
-    import mne
-
     noms = [c for c in channel_importance if c in _ELECTRODE_MAP]
     if len(noms) < 3:
         raise ValueError("Pas assez de canaux EEG standard pour une carte topographique.")
@@ -675,17 +735,22 @@ def plot_channel_topomap(
     vals = np.array([channel_importance[c] for c in noms], dtype=float)
     vals = (vals - vals.min()) / (np.ptp(vals) + 1e-12)
 
-    montage = mne.channels.make_standard_montage("standard_1020")
-    info = mne.create_info(elec, sfreq=config.FS, ch_types="eeg")
-    info.set_montage(montage, on_missing="ignore")
+    try:
+        import mne
 
-    fig, ax = plt.subplots(figsize=(_fw(6), _fh(5)))
-    im, _ = mne.viz.plot_topomap(vals, info, axes=ax, cmap=cmap, show=False,
-                                 sensors=True, contours=4)
-    ax.set_title(title)
-    fig.colorbar(im, ax=ax, label="Importance normalisée")
-    fig.tight_layout()
-    return fig
+        montage = mne.channels.make_standard_montage("standard_1020")
+        info = mne.create_info(elec, sfreq=config.FS, ch_types="eeg")
+        info.set_montage(montage, on_missing="ignore")
+
+        fig, ax = plt.subplots(figsize=(_fw(6), _fh(5)))
+        im, _ = mne.viz.plot_topomap(vals, info, axes=ax, cmap=cmap, show=False,
+                                     sensors=True, contours=4)
+        ax.set_title(title)
+        fig.colorbar(im, ax=ax, label="Importance normalisée")
+        fig.tight_layout()
+        return fig
+    except ImportError:
+        return _plot_topomap_fallback(elec, vals, title, cmap)
 
 
 def plot_top_features(
